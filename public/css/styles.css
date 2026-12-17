@@ -2261,6 +2261,33 @@ section .guion-top::before {
   gap: 20px;
 }
 
+/* Footer social icons */
+.footer .container>.footer-social {
+  align-items: center;
+  gap: 18px;
+}
+
+.footer .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.footer .footer-social a svg {
+  color: inherit;
+}
+
+.footer .footer-social a:hover {
+  background-color: white;
+  border-color: white;
+  color: var(--color-primary-dark);
+}
+
 @media (max-width: 992px) {
   .footer .container {
     flex-direction: column;
@@ -2273,7 +2300,17 @@ section .guion-top::before {
   }
 }
 
+@media (max-width: 992px) {
+  .footer .container>.footer-social {
+    flex-direction: row;
+  }
+}
+
 @media (max-width: 460px) {
+  .footer .container>.footer-social {
+    flex-direction: row;
+  }
+
   .footer .container>div {
     align-items: center;
     flex-direction: column;
