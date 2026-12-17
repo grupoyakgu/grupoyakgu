@@ -125,7 +125,10 @@ export default async function handler(req, res) {
     id: clientId(req),
     url: first(req.headers.referer) || `${SITE_URL}/contacto`,
   };
+  // fetch() from the page asks for JSON; a plain form post (no JS) gets a redirect back to /contacto
+  const wantsJson = /application\/json/.test(first(req.headers.accept) || "");
   const back = (status) => {
+    if (wantsJson) return res.status(status === "ok" ? 200 : 400).json({ ok: status === "ok" });
     res.setHeader("Location", `/contacto?enviado=${status}`);
     return res.status(303).end();
   };

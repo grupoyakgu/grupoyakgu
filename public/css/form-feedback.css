@@ -1,0 +1,48 @@
+/* Message shown in place of the contact form (success) or above it (error) */
+.form-feedback {
+  text-align: center;
+  color: #ffffff;
+  outline: none;
+  animation: form-feedback-in 300ms ease both;
+}
+.form-feedback .form-title { margin: 0 0 16px; }
+.form-feedback .form-text { margin: 0 auto 28px; max-width: 360px; }
+.form-feedback-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+.form-feedback-error {
+  border: 1px solid #ffffff;
+  padding: 28px 24px 8px;
+  margin-bottom: 32px;
+}
+.form-feedback-error .form-feedback-icon { width: 48px; height: 48px; margin-bottom: 16px; }
+.form-feedback-error .form-title { font-size: 22px; }
+.form-feedback-error .form-text { margin-bottom: 20px; }
+.form-container .form-content .form-feedback .form-title,
+.form-container .form-content .form-feedback .form-text { text-align: center; }
+.form-feedback-btn { display: inline-block; text-decoration: none; background-color: #ffffff; color: #000000 !important; }
+.form-feedback-btn:hover { background-color: #dddddd; }
+.form-feedback-link {
+  display: block;
+  margin: 22px auto 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: .8;
+}
+.form-feedback-link:hover { opacity: 1; }
+.form[hidden], .form-header[hidden] { display: none !important; }
+@keyframes form-feedback-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .form-feedback { animation: none; } }
