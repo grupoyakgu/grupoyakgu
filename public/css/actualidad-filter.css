@@ -1,0 +1,79 @@
+/* ACTUALIDAD: category filters, external-article tiles, load more */
+.actualidad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.actualidad-filters .filter-btn {
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  padding: 11px 20px;
+  border: 1px solid #000000;
+  border-radius: 30px;
+  background: transparent;
+  color: #000000;
+  cursor: pointer;
+  transition: all var(--transition-duration, 300ms) ease-in-out;
+}
+.actualidad-filters .filter-btn span {
+  margin-left: 6px;
+  opacity: .55;
+  font-size: 14px;
+}
+.actualidad-filters .filter-btn:hover { background: #000000; color: #ffffff; }
+.actualidad-filters .filter-btn.is-active {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #ffffff;
+}
+.actualidad-filters .filter-btn:focus-visible { outline: 2px solid #000000; outline-offset: 3px; }
+
+.actualidad .actualidad-list .section-actualidad-list .actualidad-item[hidden] { display: none; }
+.actualidad .actualidad-list .section-actualidad-list .actualidad-item .item-tile {
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+}
+.actualidad-item .item-tile .tile-dash {
+  display: block;
+  width: 40px;
+  height: 8px;
+  background: var(--color-secondary);
+  margin-bottom: 14px;
+}
+.actualidad-item .item-tile .tile-cat {
+  font-family: var(--font-secondary);
+  font-size: 22px;
+  line-height: 1.15;
+}
+.actualidad-item .info-source {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  letter-spacing: .02em;
+  color: var(--color-tertiary);
+}
+.actualidad-item .info-source + .info-description { margin-top: 0; }
+.actualidad-empty { padding: 40px 0; color: var(--color-tertiary); }
+.actualidad-pagination .pagination { flex-direction: column; gap: 16px; }
+.actualidad-pagination .pagination-info { font-size: 14px; color: var(--color-tertiary); }
+.actualidad-pagination #actualidad-more[hidden] { display: none; }
+
+@media (max-width: 992px) {
+  .actualidad .actualidad-list .section-actualidad-list .actualidad-item .item-tile {
+    aspect-ratio: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+  }
+  .actualidad-item .item-tile .tile-dash { margin: 0; width: 28px; height: 6px; flex-shrink: 0; }
+  .actualidad-item .item-tile .tile-cat { font-size: 18px; }
+  .actualidad-filters { gap: 8px; }
+  .actualidad-filters .filter-btn { font-size: 14px; padding: 9px 14px; }
+}
