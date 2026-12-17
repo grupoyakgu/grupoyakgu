@@ -1,0 +1,303 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/php/validation.php",
+      "destination": "/api/contact"
+    },
+    {
+      "source": "/",
+      "destination": "/_pages/en/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/home",
+      "destination": "/_pages/en/home.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/:page(grupo-yakgu|proyectos|desarrollo-hotelero|actualidad|contacto)",
+      "destination": "/_pages/en/:page.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/policies/:p(aviso-legal|politica-cookies|politica-privacidad)",
+      "destination": "/_pages/en/policies/:p.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/proyectos/:slug(beatriz-de-suabia|castellar-9|cosme-32|peral-23)",
+      "destination": "/_pages/en/proyectos/:slug.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/actualidad/:slug(el-corte-ingles-transformacion-nervion-hotel|extendam-compra-futuro-hotel-4-estrellas-sevilla|tranvia-llega-nervion-sevilla)",
+      "destination": "/_pages/en/actualidad/:slug.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/_pages/es/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ]
+    },
+    {
+      "source": "/home",
+      "destination": "/_pages/es/home.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ]
+    },
+    {
+      "source": "/:page(grupo-yakgu|proyectos|desarrollo-hotelero|actualidad|contacto)",
+      "destination": "/_pages/es/:page.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ]
+    },
+    {
+      "source": "/policies/:p(aviso-legal|politica-cookies|politica-privacidad)",
+      "destination": "/_pages/es/policies/:p.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ]
+    },
+    {
+      "source": "/proyectos/:slug(beatriz-de-suabia|castellar-9|cosme-32|peral-23)",
+      "destination": "/_pages/es/proyectos/:slug.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ]
+    },
+    {
+      "source": "/actualidad/:slug(el-corte-ingles-transformacion-nervion-hotel|extendam-compra-futuro-hotel-4-estrellas-sevilla|tranvia-llega-nervion-sevilla)",
+      "destination": "/_pages/es/actualidad/:slug.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/_pages/en/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/home",
+      "destination": "/_pages/en/home.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/:page(grupo-yakgu|proyectos|desarrollo-hotelero|actualidad|contacto)",
+      "destination": "/_pages/en/:page.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/policies/:p(aviso-legal|politica-cookies|politica-privacidad)",
+      "destination": "/_pages/en/policies/:p.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/proyectos/:slug(beatriz-de-suabia|castellar-9|cosme-32|peral-23)",
+      "destination": "/_pages/en/proyectos/:slug.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/actualidad/:slug(el-corte-ingles-transformacion-nervion-hotel|extendam-compra-futuro-hotel-4-estrellas-sevilla|tranvia-llega-nervion-sevilla)",
+      "destination": "/_pages/en/actualidad/:slug.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/_pages/es/index.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/_pages/es/home.html"
+    },
+    {
+      "source": "/:page(grupo-yakgu|proyectos|desarrollo-hotelero|actualidad|contacto)",
+      "destination": "/_pages/es/:page.html"
+    },
+    {
+      "source": "/policies/:p(aviso-legal|politica-cookies|politica-privacidad)",
+      "destination": "/_pages/es/policies/:p.html"
+    },
+    {
+      "source": "/proyectos/:slug(beatriz-de-suabia|castellar-9|cosme-32|peral-23)",
+      "destination": "/_pages/es/proyectos/:slug.html"
+    },
+    {
+      "source": "/actualidad/:slug(el-corte-ingles-transformacion-nervion-hotel|extendam-compra-futuro-hotel-4-estrellas-sevilla|tranvia-llega-nervion-sevilla)",
+      "destination": "/_pages/es/actualidad/:slug.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "lang=en; Path=/; Max-Age=31536000; SameSite=Lax"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "lang=es; Path=/; Max-Age=31536000; SameSite=Lax"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js|images|fonts|plugins)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/proyectos-ficha",
+      "has": [
+        {
+          "type": "query",
+          "key": "proyecto",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/proyectos/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/actualidad-ficha",
+      "has": [
+        {
+          "type": "query",
+          "key": "entrada",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/actualidad/:slug",
+      "permanent": true
+    }
+  ]
+}

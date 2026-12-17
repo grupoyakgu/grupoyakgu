@@ -1,0 +1,7 @@
+{
+  "name": "grupoyakgu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grupo Yakgu corporate website (static copy of grupoyakgu.es) for Vercel",
+  "engines": { "node": ">=20" }
+}
