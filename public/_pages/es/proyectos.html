@@ -17,6 +17,9 @@
 <meta name=apple-mobile-web-app-status-bar-style content=#00000>
 <meta name=msapplication-navbutton-color content=#00000>
 <link rel="shortcut icon" href="images/favicon.png">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com" crossorigin>
 <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" />
 <link rel="stylesheet" href="plugins/owl.carousel/owl.carousel.min.css" type="text/css" />
 <link rel="stylesheet" href="plugins/lightbox/lightbox.min.css" type="text/css" />
@@ -119,7 +122,7 @@
     
     
         <div id="vimeo-container-6b23f3921b8b4" class="header-vimeo header-bg has-start-time">
-        <iframe src="https://player.vimeo.com/video/1203747972?vimeo_logo=0&controls=0&background=1&muted=1&badge=0&autopause=0&player_id=&app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+        <iframe src="https://player.vimeo.com/video/1203747972?vimeo_logo=0&controls=0&background=1&autoplay=1&loop=1&muted=1&playsinline=1&badge=0&autopause=0&player_id=&app_id=58479#t=2.4s" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
         <script src="https://player.vimeo.com/api/player.js"></script>
     
     
@@ -189,6 +192,24 @@
         }
 
         const player = new Vimeo.Player(container.querySelector('iframe'));
+
+        // Arranque inmediato: sin esperar a ningún clic ni scroll. Si el navegador bloquea el
+        // autoplay, se reintenta con el primer gesto del usuario.
+        function startPlayback() {
+            player.setVolume(0).catch(function () {});
+            return player.play();
+        }
+        function playOnFirstGesture() {
+            const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+            function once() {
+                events.forEach(function (e) { window.removeEventListener(e, once); });
+                startPlayback().catch(function () {});
+            }
+            events.forEach(function (e) { window.addEventListener(e, once, { passive: true }); });
+        }
+        player.ready().then(function () {
+            startPlayback().catch(playOnFirstGesture);
+        });
 
         player.on('play', function () {
             player.getCurrentTime().then(function (seconds) {
