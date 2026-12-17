@@ -1,7 +1,7 @@
 // Replacement for the old PHP endpoint (php/validation.php).
 // Env vars (Vercel -> Settings -> Environment Variables):
 //   RESEND_API_KEY   API key from https://resend.com
-//   CONTACT_TO       optional, defaults to koby@grupoyakgu.es (comma separated for several)
+//   CONTACT_TO       optional, defaults to koby@grupoyakgu.es, guy@grupoyakgu.es, kobyram@muse.ai (comma separated for several)
 //   CONTACT_FROM     optional, verified sender, e.g. "Grupo Yakgu <web@grupoyakgu.es>"
 //                    (default onboarding@resend.dev only delivers to the Resend account owner)
 //   SITE_URL         optional, defaults to https://www.grupoyakgu.es (domain, logo and links in the email)
@@ -142,7 +142,7 @@ export default async function handler(req, res) {
     return back("error");
   }
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  const CONTACT_TO = process.env.CONTACT_TO || "koby@grupoyakgu.es";
+  const CONTACT_TO = process.env.CONTACT_TO || "koby@grupoyakgu.es,guy@grupoyakgu.es,kobyram@muse.ai";
   const CONTACT_FROM = process.env.CONTACT_FROM || "Grupo Yakgu <onboarding@resend.dev>";
   if (!RESEND_API_KEY) {
     console.error("Contact form: RESEND_API_KEY not configured");
