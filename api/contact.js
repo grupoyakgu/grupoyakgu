@@ -1,8 +1,9 @@
 // Replacement for the old PHP endpoint (php/validation.php).
 // Env vars (Vercel -> Settings -> Environment Variables):
 //   RESEND_API_KEY   API key from https://resend.com
-//   CONTACT_TO       destination address(es), comma separated
-//   CONTACT_FROM     verified sender, e.g. "Grupo Yakgu <web@grupoyakgu.es>"
+//   CONTACT_TO       optional, defaults to koby@grupoyakgu.es (comma separated for several)
+//   CONTACT_FROM     optional, verified sender, e.g. "Grupo Yakgu <web@grupoyakgu.es>"
+//                    (default onboarding@resend.dev only delivers to the Resend account owner)
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -24,9 +25,11 @@ export default async function handler(req, res) {
   if (nombre.length < 3 || apellido.length < 3 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !/^[0-9]{9,13}$/.test(telefono)) {
     return back("error");
   }
-  const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO || !CONTACT_FROM) {
-    console.error("Contact form: RESEND_API_KEY / CONTACT_TO / CONTACT_FROM not configured");
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
+  const CONTACT_TO = process.env.CONTACT_TO || "koby@grupoyakgu.es";
+  const CONTACT_FROM = process.env.CONTACT_FROM || "Grupo Yakgu <onboarding@resend.dev>";
+  if (!RESEND_API_KEY) {
+    console.error("Contact form: RESEND_API_KEY not configured");
     return back("error");
   }
   const rows = [
